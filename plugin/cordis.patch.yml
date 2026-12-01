@@ -1,0 +1,11 @@
+- insert:
+    - id: dsh-companion
+      name: 'dsh-companion'
+      config:
+        # 留空 = 插件不注册任何路由。至少 32 位随机串，例如：
+        #   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+        token: ''
+        # 手机端默认把指令投递到哪个会话；留空则必须由请求显式带 sessionId。
+        defaultSessionId: ''
+        # 一次指令最多等待多久（毫秒），超时就把当前进度返回给手机。
+        waitMs: 120000
