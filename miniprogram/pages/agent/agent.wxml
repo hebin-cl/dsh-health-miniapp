@@ -1,0 +1,83 @@
+<view class="page">
+
+  <view class="card" wx:if="{{!configured}}">
+    <view class="card-title">还没连上桌面</view>
+    <view class="card-sub">配置服务器地址和令牌后，才能投递指令。</view>
+    <button class="btn" bindtap="goSettings">去设置</button>
+  </view>
+
+  <block wx:else>
+
+    <!-- 会话 -->
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">投递到</text>
+        <text class="card-link" bindtap="loadSessions">{{loadingSessions ? '读取中…' : '刷新'}}</text>
+      </view>
+      <view class="card-sub">指令会进入这个 DSH 会话，和你在桌面看到的是同一个。</view>
+      <view class="chips" wx:if="{{sessions.length}}">
+        <view
+          wx:for="{{sessions}}"
+          wx:key="sessionId"
+          class="chip {{index === sessionIndex ? 'chip-active' : ''}}"
+          data-index="{{index}}"
+          bindtap="onSessionTap"
+        >
+          <text>{{item.label}}</text>
+          <text wx:if="{{item.running}}" class="badge badge-ok" style="margin-left: 8rpx;">跑</text>
+        </view>
+      </view>
+      <view class="mono muted" wx:elif="{{sessionId}}">{{sessionLabel}}</view>
+      <view class="muted" wx:else>没读到会话列表。检查默认会话是否填对。</view>
+    </view>
+
+    <!-- 指令 -->
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">要它做什么</text>
+      </view>
+
+      <view class="chips" style="margin-bottom: 16rpx;">
+        <view
+          wx:for="{{quickPrompts}}"
+          wx:key="*this"
+          class="chip"
+          data-text="{{item}}"
+          bindtap="useQuick"
+        >{{item}}</view>
+      </view>
+
+      <textarea
+        class="textarea"
+        value="{{promptText}}"
+        bindinput="onPromptInput"
+        placeholder="例如：把今天的记录整理成一页日报，放到 docs/ 下"
+        maxlength="8000"
+        auto-height
+      />
+
+      <view class="btn-row" style="margin-top: 20rpx;">
+        <button class="btn" bindtap="send" disabled="{{busy}}">{{busy ? '执行中…' : '发送'}}</button>
+        <button class="btn btn-ghost" bindtap="stop" disabled="{{busy}}">停止</button>
+      </view>
+
+      <view class="note note-bad" wx:if="{{error}}">{{error}}</view>
+    </view>
+
+    <!-- 结果 -->
+    <view class="card" wx:if="{{reply || reasonText}}">
+      <view class="card-head">
+        <text class="card-title">结果</text>
+        <text class="muted">{{elapsed}}</text>
+      </view>
+      <view class="note {{reasonTone}}">{{reasonText}}</view>
+      <view class="reply" wx:if="{{reply}}">{{reply}}</view>
+    </view>
+
+    <view class="disclaimer">
+      指令由桌面上的 Agent 执行，权限策略和审批仍以桌面为准；这里不会也不能跳过确认。
+    </view>
+
+  </block>
+
+</view>

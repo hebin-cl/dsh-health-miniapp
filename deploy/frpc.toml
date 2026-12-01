@@ -1,0 +1,21 @@
+# frpc.toml —— 桌面 Windows 一侧
+#
+# 桌面主动连出去，不开任何入站端口，所以家里/公司/4G 网络都能用。
+# 把 15482 映射到本机 DSH Web 服务的 54482。
+
+serverAddr = "REPLACE_WITH_VPS_IP"
+serverPort = 7000
+
+auth.method = "token"
+auth.token = "REPLACE_WITH_FRP_TOKEN"
+
+# 断线自动重连
+transport.heartbeatInterval = 10
+transport.heartbeatTimeout = 30
+
+[[proxies]]
+name = "dsh-web"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 54482
+remotePort = 15482

@@ -1,0 +1,111 @@
+<view class="page">
+
+  <!-- 配对 -->
+  <view class="card">
+    <view class="card-head"><text class="card-title">连接桌面</text></view>
+    <view class="card-sub">在电脑上运行「生成配对二维码」，用手机扫一下即可，不用输入任何内容。</view>
+
+    <button class="btn" bindtap="scanPair">扫码连接</button>
+
+    <view class="note note-ok" wx:if="{{baseUrl}}">已连接：{{baseUrl}}</view>
+
+    <view class="btn-row" style="margin-top:16rpx;">
+      <button class="btn btn-ghost" bindtap="test" disabled="{{testing}}">{{testing ? '测试中…' : '测试连接'}}</button>
+      <button class="btn btn-ghost" bindtap="toggleManual">{{manualOpen ? '收起手动填写' : '手动填写'}}</button>
+    </view>
+
+    <view class="note {{testTone}}" wx:if="{{testResult}}">{{testResult}}</view>
+  </view>
+
+  <!-- 手动填写 -->
+  <view class="card" wx:if="{{manualOpen}}">
+    <view class="card-head"><text class="card-title">手动填写</text></view>
+    <view class="card-sub">扫码失败时才需要。服务器地址与令牌在电脑的 profile 配置里。</view>
+
+    <view class="field">
+      <view class="field-label">服务器地址</view>
+      <input class="input" value="{{baseUrl}}" bindinput="onBaseUrl" placeholder="https://dsh.example.com" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">令牌</view>
+      <input class="input" value="{{token}}" bindinput="onToken" password="{{!tokenVisible}}" placeholder="至少 32 位" />
+      <view class="card-link" style="margin-top:10rpx;" bindtap="toggleToken">{{tokenVisible ? '隐藏' : '显示'}}</view>
+    </view>
+
+    <view class="field">
+      <view class="field-label">默认会话 ID</view>
+      <input class="input mono" value="{{defaultSessionId}}" bindinput="onSessionInput" placeholder="session-xxxxxxxx" />
+    </view>
+
+    <button class="btn" bindtap="save">保存</button>
+  </view>
+
+  <!-- 会话 -->
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">助手会话</text>
+      <text class="card-link" bindtap="loadSessions">{{loadingSessions ? '读取中…' : '读取列表'}}</text>
+    </view>
+    <view class="card-sub">下指令会投递到这个会话。建议专开一个「手机指令」会话常驻。</view>
+    <view class="chips" wx:if="{{sessions.length}}">
+      <view
+        wx:for="{{sessions}}"
+        wx:key="sessionId"
+        class="chip {{item.sessionId === defaultSessionId ? 'chip-active' : ''}}"
+        data-id="{{item.sessionId}}"
+        bindtap="pickSession"
+      >
+        <text>{{item.label}}</text>
+        <text wx:if="{{item.running}}" class="badge badge-ok" style="margin-left:8rpx;">跑</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 同步 -->
+  <view class="card">
+    <view class="card-head">
+      <text class="card-title">数据同步</text>
+      <text class="muted">{{lastSync}}</text>
+    </view>
+    <view class="list-row">
+      <text class="list-name">本机记录</text>
+      <text class="list-value">{{records}} 条</text>
+    </view>
+    <view class="list-row">
+      <text class="list-name">待同步</text>
+      <text class="list-value {{pending > 0 ? 'warn-text' : ''}}">{{pending}} 条</text>
+    </view>
+    <view class="list-row">
+      <text class="list-name">本机成员</text>
+      <text class="list-value">{{members}} 位</text>
+    </view>
+    <button class="btn" style="margin-top:24rpx;" bindtap="syncNow" disabled="{{syncing}}">
+      {{syncing ? '同步中…' : '立即同步'}}
+    </button>
+  </view>
+
+  <!-- 关于 -->
+  <view class="card">
+    <view class="card-head"><text class="card-title">关于</text></view>
+    <view class="list-row" data-doc="terms" bindtap="openLegal">
+      <text class="list-name">用户协议</text><text class="dim">›</text>
+    </view>
+    <view class="list-row" data-doc="privacy" bindtap="openLegal">
+      <text class="list-name">隐私政策</text><text class="dim">›</text>
+    </view>
+    <view class="list-row" data-doc="disclaimer" bindtap="openLegal">
+      <text class="list-name">免责声明</text><text class="dim">›</text>
+    </view>
+    <view class="muted" style="margin-top:16rpx;">健康数据默认只存在你的手机与你的电脑上。</view>
+  </view>
+
+  <!-- 危险操作 -->
+  <button class="btn btn-danger" bindtap="clearLocal">清除本机数据</button>
+  <button class="btn btn-ghost" style="margin-top:16rpx;" bindtap="clearConfig">清除连接配置</button>
+
+  <view class="disclaimer">
+    本工具仅用于记录与展示你自行测量的健康数据，不构成诊断、治疗或用药建议。参考区间为人群通用值，请以医生意见为准。
+  </view>
+
+</view>

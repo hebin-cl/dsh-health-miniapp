@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/record/record",
+    "pages/agent/agent",
+    "pages/settings/settings",
+    "pages/legal/legal"
+  ],
+  "window": {
+    "navigationBarTitleText": "健康助手",
+    "navigationBarBackgroundColor": "#0B0D12",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0B0D12",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#5A6170",
+    "selectedColor": "#D7FF3F",
+    "backgroundColor": "#12151C",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "今日" },
+      { "pagePath": "pages/record/record", "text": "记录" },
+      { "pagePath": "pages/agent/agent", "text": "助手" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

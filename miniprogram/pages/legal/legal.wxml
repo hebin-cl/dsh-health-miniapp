@@ -1,0 +1,16 @@
+<view class="page" wx:if="{{doc}}">
+  <view style="font-size:44rpx;font-weight:700;margin-bottom:12rpx;">{{doc.title}}</view>
+  <view class="muted" style="margin-bottom:32rpx;">最后更新：{{updated}}</view>
+
+  <view wx:for="{{doc.blocks}}" wx:key="h" style="margin-bottom:40rpx;">
+    <view style="font-size:32rpx;font-weight:600;margin-bottom:16rpx;">{{item.h}}</view>
+    <view
+      wx:for="{{item.p}}"
+      wx:for-item="line"
+      wx:key="*this"
+      style="font-size:28rpx;line-height:1.8;color:var(--label-1);margin-bottom:16rpx;"
+    >{{line}}</view>
+  </view>
+
+  <view class="disclaimer">本页面内容随功能变化更新，最新版本以小程序内展示为准。</view>
+</view>

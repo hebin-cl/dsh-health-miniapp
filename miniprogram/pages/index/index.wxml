@@ -1,0 +1,90 @@
+<view class="page">
+
+  <!-- 未配置 -->
+  <view class="card" wx:if="{{!configured}}">
+    <view class="card-title">还没连上你的桌面</view>
+    <view class="card-sub">填服务器地址和令牌后，才能读数据、下指令。记录会先存在本机。</view>
+    <button class="btn" bindtap="goSettings">去设置</button>
+  </view>
+
+  <block wx:else>
+
+    <!-- 问候 -->
+    <view style="display:flex;align-items:baseline;justify-content:space-between;">
+      <view>
+        <view style="font-size:44rpx;font-weight:700;">{{greeting}}，{{memberName || '你'}}</view>
+        <view class="muted" style="margin-top:6rpx;">今天已记录 · 本周 {{weekCount}} 天</view>
+      </view>
+      <text class="card-link" bindtap="goSettings">设置</text>
+    </view>
+
+    <!-- 同步状态 -->
+    <view class="syncbar" style="margin-top:24rpx;">
+      <view class="status">
+        <view class="dot {{pending > 0 ? 'dot-warn' : 'dot-ok'}}"></view>
+        <text>{{pending > 0 ? pending + ' 条待同步' : lastSync}}</text>
+      </view>
+      <text class="act" bindtap="doResync">立即同步</text>
+    </view>
+
+    <!-- 主卡：一次只推一件事 -->
+    <view class="hero">
+      <view class="hero-halo"></view>
+      <view class="kicker">{{primary.kicker}}</view>
+      <view class="hero-title">{{primary.title}}</view>
+      <view class="hero-meta">{{primary.meta}}</view>
+      <button class="btn" style="margin-top:28rpx;" bindtap="onPrimary">{{primary.cta}}</button>
+      <view class="btn-row" style="margin-top:16rpx;">
+        <button class="btn btn-ghost" bindtap="goRecord" style="height:84rpx;">说一句</button>
+        <button class="btn btn-ghost" bindtap="goRecord" style="height:84rpx;">拍一张</button>
+      </view>
+    </view>
+
+    <!-- 本周 -->
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">本周记录</text>
+        <text class="muted">{{weekCount}} / 7 天</text>
+      </view>
+      <view class="week">
+        <view
+          wx:for="{{week}}"
+          wx:key="label"
+          class="bar {{item.state}}"
+          style="height:{{item.h}}rpx;"
+        ></view>
+      </view>
+      <view class="week-labels">
+        <text wx:for="{{week}}" wx:key="label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <!-- 第二焦点卡 -->
+    <view class="card" wx:if="{{secondary}}" bindtap="goRecord">
+      <view class="card-head">
+        <text class="dim" style="font-size:22rpx;letter-spacing:1rpx;">{{secondary.tag}}</text>
+        <text class="card-link">›</text>
+      </view>
+      <view style="font-size:32rpx;font-weight:600;line-height:1.45;">{{secondary.title}}</view>
+      <view class="muted" style="margin-top:8rpx;">{{secondary.meta}}</view>
+    </view>
+
+    <!-- 成员切换 -->
+    <view class="card" wx:if="{{members.length > 1}}">
+      <view class="card-head"><text class="card-title">家庭成员</text></view>
+      <view class="chips">
+        <view
+          wx:for="{{members}}"
+          wx:key="id"
+          class="chip {{index === memberIndex ? 'chip-active' : ''}}"
+          data-index="{{index}}"
+          bindtap="onMemberTap"
+        >{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="disclaimer">本工具仅用于记录与展示你自行测量的数据，并做统计性描述；不构成诊断、治疗或用药建议。请以医生意见为准。</view>
+
+  </block>
+
+</view>

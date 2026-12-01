@@ -1,0 +1,10 @@
+# ????????????
+.shots/
+ci/upload.key
+ci/*.key
+ci/wechat-templates.txt
+node_modules/
+.pnpm-store/
+.chrome-render/
+*.log
+.env

@@ -1,0 +1,16 @@
+# /etc/frp/frps.toml —— 腾讯云服务器一侧
+#
+# 只开一个 frp 控制端口。真正的 HTTP 由 nginx 终止 TLS 后反代到下面的
+# remotePort，因此服务器不暴露第二个 Web 入口。
+
+bindPort = 7000
+
+auth.method = "token"
+# 用 `openssl rand -base64 36` 生成，和桌面 frpc.toml 保持一致。
+auth.token = "REPLACE_WITH_FRP_TOKEN"
+
+# 只允许 frpc 申请这一个远程端口，避免有人拿这套 frps 做别的映射。
+allowPorts = [{ start = 15482, end = 15482 }]
+
+# 不启用 vhostHTTPPort：TCP 映射已经够用，少一个面就是少一个洞。
+transport.maxPoolCount = 5

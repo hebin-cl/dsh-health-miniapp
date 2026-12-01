@@ -1,0 +1,14 @@
+{
+  "description": "DSH 桌面远程助手（小程序端）",
+  "compileType": "miniprogram",
+  "appid": "wxf27b4dfaf967528d",
+  "projectname": "dsh-companion-miniprogram",
+  "libVersion": "3.0.0",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  }
+}

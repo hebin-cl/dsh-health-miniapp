@@ -1,0 +1,17 @@
+/* 设计 token —— 与 dsh-health-plugin 的 dark 主题一一对应 */
+page {
+  --bg-base: #0B0D12;
+  --layer-1: #12151C;
+  --layer-2: #171B24;
+  --label-1: #F2F4F8;
+  --label-2: rgba(242, 244, 248, 0.64);
+  --label-3: rgba(242, 244, 248, 0.38);
+  --line-1: rgba(255, 255, 255, 0.085);
+  --line-2: rgba(255, 255, 255, 0.15);
+  --brand: #D7FF3F;
+  --brand-12: rgba(215, 255, 63, 0.12);
+  --brand-20: rgba(215, 255, 63, 0.2);
+  --success: #7BE495;
+  --warn: #FFB020;
+  --error: #FF6B6B;
+}

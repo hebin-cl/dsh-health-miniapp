@@ -1,0 +1,9 @@
+{
+  "desc": "私人工具，不索引",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

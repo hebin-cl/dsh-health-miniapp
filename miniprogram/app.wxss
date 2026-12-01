@@ -1,0 +1,350 @@
+@import "styles/tokens.wxss";
+
+/* ------------------------------------------------------------------ base */
+
+page {
+  background: var(--bg-base);
+  color: var(--label-1);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+.page {
+  padding: 32rpx 40rpx calc(48rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.muted { color: var(--label-2); font-size: 24rpx; }
+.dim { color: var(--label-3); }
+.mono { font-family: Consolas, "Courier New", monospace; font-size: 24rpx; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ----------------------------------------------------------------- cards */
+
+.card {
+  background: var(--layer-1);
+  border: 1rpx solid var(--line-1);
+  border-radius: 40rpx;
+  padding: 36rpx 36rpx;
+  margin-bottom: 24rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.card-title { font-size: 32rpx; font-weight: 600; }
+.card-sub { color: var(--label-2); font-size: 24rpx; line-height: 1.6; margin-bottom: 20rpx; }
+.card-link { color: var(--brand); font-size: 26rpx; }
+
+/* ------------------------------------------------------------------ hero */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--layer-1);
+  border: 1rpx solid var(--line-1);
+  border-radius: 44rpx;
+  padding: 40rpx 36rpx 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.hero-halo {
+  position: absolute;
+  right: -80rpx;
+  top: -80rpx;
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  background: var(--brand-12);
+}
+
+.kicker {
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.hero-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 12rpx 0 8rpx;
+}
+
+.hero-meta { font-size: 24rpx; color: var(--label-2); }
+
+/* ------------------------------------------------------------------ week */
+
+.week { display: flex; align-items: flex-end; height: 112rpx; margin-top: 8rpx; }
+
+.week .bar {
+  flex: 1;
+  margin-right: 12rpx;
+  border-radius: 10rpx 10rpx 4rpx 4rpx;
+  background: var(--layer-2);
+  border: 1rpx solid var(--line-1);
+  min-height: 16rpx;
+}
+
+.week .bar:last-child { margin-right: 0; }
+.week .bar.on { background: var(--brand-20); border-color: var(--brand-12); }
+.week .bar.today { background: var(--brand); border-color: var(--brand); }
+
+.week-labels { display: flex; margin-top: 10rpx; }
+.week-labels text { flex: 1; text-align: center; font-size: 20rpx; color: var(--label-3); }
+
+/* ---------------------------------------------------------------- chips */
+
+.chips { display: flex; flex-wrap: wrap; }
+
+.chip {
+  margin: 0 16rpx 16rpx 0;
+  padding: 14rpx 28rpx;
+  border-radius: 999rpx;
+  background: transparent;
+  border: 1rpx solid var(--line-2);
+  color: var(--label-2);
+  font-size: 26rpx;
+}
+
+.chip-active {
+  background: var(--brand-12);
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- tiles */
+
+.grid { display: flex; flex-wrap: wrap; margin: -8rpx; }
+
+.tile {
+  width: calc(33.333% - 16rpx);
+  margin: 8rpx;
+  box-sizing: border-box;
+  padding: 24rpx 8rpx;
+  border-radius: 28rpx;
+  background: var(--layer-1);
+  border: 1rpx solid var(--line-1);
+  text-align: center;
+}
+
+.tile-name { font-size: 26rpx; }
+.tile-unit { font-size: 20rpx; color: var(--label-3); margin-top: 4rpx; }
+
+.tile-active {
+  background: var(--brand-12);
+  border-color: var(--brand);
+}
+
+.tile-active .tile-name { color: var(--label-1); font-weight: 600; }
+.tile-active .tile-unit { color: var(--brand); }
+
+/* --------------------------------------------------------------- fields */
+
+.field { margin-bottom: 24rpx; }
+.field-label { color: var(--label-2); font-size: 24rpx; margin-bottom: 10rpx; }
+
+.input, .picker, .textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--layer-1);
+  border: 1rpx solid var(--line-1);
+  border-radius: 28rpx;
+  color: var(--label-1);
+  font-size: 28rpx;
+  padding: 22rpx 24rpx;
+}
+
+.textarea { min-height: 200rpx; line-height: 1.6; }
+.picker-body { color: var(--label-1); }
+
+.num-box {
+  background: var(--layer-1);
+  border: 1rpx solid var(--line-1);
+  border-radius: 32rpx;
+  padding: 20rpx 24rpx;
+}
+
+.num-box.focus { border-color: var(--brand); }
+
+.num-label { font-size: 22rpx; color: var(--label-2); }
+
+.num-input {
+  font-size: 68rpx;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--label-1);
+  height: 96rpx;
+  line-height: 96rpx;
+}
+
+.num-unit { font-size: 22rpx; color: var(--label-3); margin-left: 8rpx; }
+
+/* --------------------------------------------------------------- buttons */
+
+.btn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 28rpx;
+  background: var(--brand);
+  color: #0B0D12;
+  font-size: 30rpx;
+  font-weight: 700;
+  padding: 26rpx 0;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.btn::after { border: none; }
+
+.btn-ghost {
+  background: transparent;
+  border: 1rpx solid var(--line-2);
+  color: var(--label-1);
+  font-weight: 600;
+}
+
+.btn-danger {
+  background: transparent;
+  border: 1rpx solid var(--error);
+  color: var(--error);
+  font-weight: 600;
+}
+
+.btn[disabled] { opacity: 0.4; }
+
+.btn-row { display: flex; }
+.btn-row .btn { flex: 1; }
+.btn-row .btn + .btn { margin-left: 16rpx; }
+
+/* ------------------------------------------------------------------ seg */
+
+.seg {
+  display: flex;
+  background: var(--layer-1);
+  border: 1rpx solid var(--line-1);
+  border-radius: 24rpx;
+  padding: 6rpx;
+}
+
+.seg-item {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  padding: 16rpx 0;
+  border-radius: 18rpx;
+  color: var(--label-2);
+}
+
+.seg-item.active {
+  background: var(--layer-2);
+  color: var(--label-1);
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------------- rows */
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--line-1);
+}
+
+.list-row:last-child { border-bottom: none; }
+.list-name { color: var(--label-2); font-size: 26rpx; }
+.list-value { font-size: 30rpx; font-weight: 600; font-variant-numeric: tabular-nums; }
+.warn-text { color: var(--warn); }
+
+/* --------------------------------------------------------------- status */
+
+.status { display: flex; align-items: center; }
+
+.dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: var(--label-3);
+  margin-right: 12rpx;
+}
+
+.dot-ok { background: var(--success); }
+.dot-bad { background: var(--error); }
+.dot-warn { background: var(--warn); }
+
+.badge {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  line-height: 1.6;
+}
+
+.badge-high { background: rgba(255, 107, 107, 0.14); color: var(--error); }
+.badge-low { background: rgba(123, 228, 149, 0.12); color: var(--success); }
+.badge-ok { background: rgba(123, 228, 149, 0.12); color: var(--success); }
+.badge-idle { background: var(--layer-2); color: var(--label-3); }
+
+/* ------------------------------------------------------------------ note */
+
+.note {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.note-warn { background: rgba(255, 176, 32, 0.12); color: var(--warn); }
+.note-bad { background: rgba(255, 107, 107, 0.12); color: var(--error); }
+.note-ok { background: rgba(123, 228, 149, 0.12); color: var(--success); }
+
+.reply {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  background: var(--bg-base);
+  border: 1rpx solid var(--line-1);
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ----------------------------------------------------------------- empty */
+
+.empty { padding: 64rpx 0; text-align: center; color: var(--label-2); font-size: 26rpx; }
+
+.disclaimer {
+  margin-top: 24rpx;
+  color: var(--label-3);
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------- sync bar */
+
+.syncbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--layer-2);
+  border: 1rpx solid var(--line-1);
+  border-radius: 20rpx;
+  padding: 16rpx 22rpx;
+  margin-bottom: 20rpx;
+  font-size: 22rpx;
+  color: var(--label-2);
+}
+
+.syncbar .act { color: var(--brand); font-size: 22rpx; }

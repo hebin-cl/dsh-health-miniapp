@@ -1,0 +1,97 @@
+<view class="page">
+
+  <view class="note note-warn" wx:if="{{!configured}}">
+    还没配置服务器与令牌，切换「今日 → 设置」填写。记录会先存在本机，不影响使用。
+  </view>
+
+  <!-- 成员 -->
+  <view class="chips" wx:if="{{members.length}}">
+    <view
+      wx:for="{{members}}"
+      wx:key="id"
+      class="chip {{index === memberIndex ? 'chip-active' : ''}}"
+      data-index="{{index}}"
+      bindtap="onMemberTap"
+    >{{item.name}}</view>
+  </view>
+
+  <!-- 说一句 -->
+  <view class="card" style="padding:24rpx 28rpx;">
+    <view style="display:flex;align-items:center;justify-content:space-between;" bindtap="toggleSpeak">
+      <text class="muted">说一句，自动填好</text>
+      <text class="card-link">{{speakOpen ? '收起' : '展开'}}</text>
+    </view>
+    <block wx:if="{{speakOpen}}">
+      <textarea
+        class="textarea"
+        style="margin-top:16rpx;min-height:140rpx;"
+        value="{{speakText}}"
+        bindinput="onSpeakInput"
+        placeholder="例如：血压 128 82"
+        maxlength="120"
+      />
+      <button class="btn btn-ghost" style="margin-top:16rpx;height:80rpx;" bindtap="applySpeak">解析</button>
+    </block>
+  </view>
+
+  <!-- 指标 -->
+  <view class="grid">
+    <view
+      wx:for="{{items}}"
+      wx:key="id"
+      class="tile {{item.id === itemId ? 'tile-active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onItemTap"
+    >
+      <view class="tile-name">{{item.name}}</view>
+      <view class="tile-unit">{{item.unit}}</view>
+    </view>
+  </view>
+
+  <!-- 数值 -->
+  <view class="card" style="margin-top:24rpx;">
+    <view class="card-head">
+      <text class="card-title">{{item.name}}</text>
+      <text class="muted">{{item.unit}}</text>
+    </view>
+
+    <view
+      class="num-box {{index === 0 ? 'focus' : ''}}"
+      style="margin-bottom:20rpx;"
+      wx:for="{{fields}}"
+      wx:key="code"
+    >
+      <view class="num-label">{{item.label}}</view>
+      <input
+        class="num-input"
+        type="digit"
+        value="{{item.value}}"
+        placeholder="{{item.placeholder}}"
+        data-index="{{index}}"
+        bindinput="onFieldInput"
+      />
+    </view>
+
+    <view class="seg">
+      <view
+        wx:for="{{contexts}}"
+        wx:key="code"
+        class="seg-item {{index === contextIndex ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onContextTap"
+      >{{item.name}}</view>
+    </view>
+
+    <button class="btn" style="margin-top:28rpx;" bindtap="save" disabled="{{submitting}}">保存</button>
+
+    <view class="note note-ok" wx:if="{{savedHint}}">{{savedHint}}</view>
+    <view class="note note-bad" wx:if="{{error}}">{{error}}</view>
+
+    <view class="muted" wx:if="{{pending > 0}}" style="margin-top:16rpx;">
+      本机还有 {{pending}} 条待同步，桌面在线时会自动补传。
+    </view>
+  </view>
+
+  <view class="disclaimer">只做记录与展示，不做判定、不打分、不给建议。</view>
+
+</view>
